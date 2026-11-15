@@ -121,6 +121,7 @@ const uk: DeepPartial<Dict> = {
       buy_tax_pct: "Податок на купівлю (симуляція)",
       sell_tax_pct: "Податок на продаж (симуляція)",
       lp_locked_or_burned_pct: "LP заблоковано або спалено",
+      curve_progress_pct: "прогрес кривої four.meme",
     },
     sectionsTitle: "Джерела",
     sectionCols: { section: "Розділ", source: "Джерело", status: "Статус", fetched: "Отримано (UTC)", note: "Примітка" },
@@ -1283,6 +1284,9 @@ const uk: DeepPartial<Dict> = {
     warnings: { one: "{n} попередження, яке варто розібрати: ", few: "{n} попередження, які варто розібрати: ", many: "{n} попереджень, які варто розібрати: ", other: "{n} попередження, які варто розібрати: " },
     whyLowercase: true,
     coreUnknown: "ключові джерела безпеки не відповіли ({list}), тож нічого виключити не можна;",
+    fourmemeOnCurve: "🟣 four.meme · на кривій {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · на кривій",
+    fourmemeGraduated: "🟣 four.meme · вийшов на PancakeSwap",
   },
   lang: {
     label: "Мова",

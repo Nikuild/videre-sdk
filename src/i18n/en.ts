@@ -118,6 +118,7 @@ export const en = {
       buy_tax_pct: "Buy tax (sim)",
       sell_tax_pct: "Sell tax (sim)",
       lp_locked_or_burned_pct: "LP locked or burned",
+      curve_progress_pct: "four.meme curve progress",
     } as Record<string, string>,
     sectionsTitle: "Sources",
     sectionCols: { section: "Section", source: "Source", status: "Status", fetched: "Fetched (UTC)", note: "Note" },
@@ -1290,6 +1291,9 @@ export const en = {
     warnings: { one: "{n} warning to look into: ", other: "{n} warnings to look into: " } as Record<string, string>,
     whyLowercase: true, // EN lower-cases flag titles inside the "why" sentence; set false where case carries meaning (DE nouns, …)
     coreUnknown: "key safety sources did not answer ({list}), so nothing can be ruled out;",
+    fourmemeOnCurve: "🟣 four.meme · on the curve {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · on the curve",
+    fourmemeGraduated: "🟣 four.meme · graduated to PancakeSwap",
   },
   lang: {
     label: "Language",

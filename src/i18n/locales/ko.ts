@@ -121,6 +121,7 @@ const ko: DeepPartial<Dict> = {
       buy_tax_pct: "매수세(시뮬레이션)",
       sell_tax_pct: "매도세(시뮬레이션)",
       lp_locked_or_burned_pct: "잠금 또는 소각된 LP",
+      curve_progress_pct: "four.meme 커브 진행률",
     },
     sectionsTitle: "정보원",
     sectionCols: { section: "섹션", source: "출처", status: "상태", fetched: "조회 시각(UTC)", note: "메모" },
@@ -1283,6 +1284,9 @@ const ko: DeepPartial<Dict> = {
     warnings: { other: "확인할 경고 {n}개: " },
     whyLowercase: false,
     coreUnknown: "핵심 보안 정보원이 응답하지 않아({list}) 아무것도 배제할 수 없습니다.",
+    fourmemeOnCurve: "🟣 four.meme · 커브 {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · 커브",
+    fourmemeGraduated: "🟣 four.meme · PancakeSwap로 이전",
   },
   lang: {
     label: "언어",

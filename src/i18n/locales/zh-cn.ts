@@ -121,6 +121,7 @@ const zh_cn: DeepPartial<Dict> = {
       buy_tax_pct: "买入税（模拟）",
       sell_tax_pct: "卖出税（模拟）",
       lp_locked_or_burned_pct: "LP 已锁定或已销毁",
+      curve_progress_pct: "four.meme 曲线进度",
     },
     sectionsTitle: "数据源",
     sectionCols: { section: "部分", source: "来源", status: "状态", fetched: "获取时间（UTC）", note: "备注" },
@@ -1283,6 +1284,9 @@ const zh_cn: DeepPartial<Dict> = {
     warnings: { other: "{n} 条需要核查的警示：" },
     whyLowercase: false,
     coreUnknown: "关键安全数据源没有响应（{list}），因此无法排除任何问题；",
+    fourmemeOnCurve: "🟣 four.meme · 曲线中 {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · 曲线中",
+    fourmemeGraduated: "🟣 four.meme · 已上 PancakeSwap",
   },
   lang: {
     label: "语言",

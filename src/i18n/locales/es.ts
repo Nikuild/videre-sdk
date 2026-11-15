@@ -121,6 +121,7 @@ const es: DeepPartial<Dict> = {
       buy_tax_pct: "Impuesto de compra (simulado)",
       sell_tax_pct: "Impuesto de venta (simulado)",
       lp_locked_or_burned_pct: "LP bloqueada o quemada",
+      curve_progress_pct: "progreso de la curva four.meme",
     },
     sectionsTitle: "Fuentes",
     sectionCols: { section: "Sección", source: "Fuente", status: "Estado", fetched: "Obtenido (UTC)", note: "Nota" },
@@ -1283,6 +1284,9 @@ const es: DeepPartial<Dict> = {
     warnings: { one: "{n} aviso que revisar: ", many: "{n} avisos que revisar: ", other: "{n} avisos que revisar: " },
     whyLowercase: true,
     coreUnknown: "las fuentes clave de seguridad no respondieron ({list}), así que no se puede descartar nada;",
+    fourmemeOnCurve: "🟣 four.meme · en la curva {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · en la curva",
+    fourmemeGraduated: "🟣 four.meme · salió a PancakeSwap",
   },
   lang: {
     label: "Idioma",

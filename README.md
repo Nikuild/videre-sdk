@@ -7,8 +7,11 @@ This package holds the **public contract** of the Videre API:
   (token, URL, cluster, same ticker, wallet, simulate, signature decode, news);
 - pure view-model builders that turn an API response into render-ready rows (`buildReport` and others);
 - input validation for addresses, chains and URLs (EVM, Solana, Tron), run before any request is sent;
-- a typed read-only HTTP client for the public endpoints;
-- i18n: an EN base dictionary plus 10 locales (ru, uk, es, pt-br, de, fr, tr, zh-cn, ja, ko);
+- a typed read-only HTTP client for the public endpoints, including one-shot GETs and
+  `POST /api/v1/{token,wallet,url}/start` + `GET /api/v1/job/{id}` polling, plus wallet, URL and simulate calls
+  (`chain` may be `auto` or `tron` where the API accepts them);
+- a clean Telegram HTML verdict renderer (`formatFinal`) with ru/en flag translations — no bot runtime, keys or anti-flood;
+- i18n: an EN base dictionary plus 10 locales (ru, uk, es, pt-br, de, fr, tr, zh-cn, ja, ko), including four.meme curve / graduated badges;
 - small React primitives: `Label`, `VerdictBadge`, `CopyButton`, `Kbd` (React is an optional peer dependency).
 
 > **Heuristics, not proof. No flags ≠ safe. Not investment advice.** Videre never prints "SAFE".
@@ -32,21 +35,34 @@ Requires Node ≥ 20.9. Build: `npm run build`; types: `npm run typecheck`; test
 ## Usage
 
 ```ts
-import { createClient, buildReport, classifyInput, getDict } from "@videre/sdk";
+import { createClient, buildReport, classifyInput, getDict, formatFinal } from "@videre/sdk";
 
 const input = classifyInput("0x0000000000000000000000000000000000000001", "eth");
 if (input.kind === "error") throw new Error(input.code);   // bad input never hits the API
 
 const videre = createClient({ baseUrl: "https://videre.example.com" });
+
+// One-shot GET (waits until the check finishes):
 const env = await videre.token("0x0000000000000000000000000000000000000001", "eth");
 
-const view = buildReport(env);          // verdict badge, UNKNOWN rows, flags, sources
+// Or start + poll; when the job is done the client re-reads the report with saved=1
+// (that GET does not start a new run). `job()` never starts a run.
+const env2 = await videre.startAndPollToken("0x0000000000000000000000000000000000000001", "auto");
+
+const view = buildReport(env);          // verdict badge, UNKNOWN rows, flags, sources, four.meme badge
 const t = getDict("de");                // localized strings
-console.log(view.verdict.kind, view.unknown.length);
+console.log(view.verdict.kind, view.fourmeme, view.unknown.length);
+
+const html = formatFinal(
+  { kind: "token", chain: view.chain, address: view.address, verdict: view.verdict.raw, flags: [], incomplete: view.verdict.incomplete, fourmeme: view.fourmeme },
+  { lang: "en", site: "https://videre.example.com" },
+);
 ```
 
-The client sends GET requests only. It never signs, sends or approves anything and needs no API keys.
+The client never signs, sends or approves anything and needs no API keys.
 The public deployment applies its own rate limits; a `429` comes back as a `VidereApiError` with the error envelope.
+
+See `docs/api.md` for the start / job / saved=1 contract and `docs/telegram.md` for the renderer.
 
 ## Report format: FACT / INFERENCE / UNKNOWN
 
@@ -60,11 +76,12 @@ Every section, flag and graph edge carries one of three epistemic labels (`Epist
 
 Rules the view models enforce:
 
-1. Anything with `status` other than `OK` is **UNKNOWN**. UNKNOWN is never rendered as clean.
+1. Anything with `status` other than `OK` is **UNKNOWN**. That includes `PARTIAL`. UNKNOWN is never rendered as clean.
 2. An incomplete report is never upgraded: with gaps, `NO MAJOR FLAGS` becomes `WATCH (INCOMPLETE)`.
 3. Verdicts map onto four badges: `AVOID` (engine `HARD PASS`), `WATCH`, `WATCH (INCOMPLETE)`, `NO MAJOR FLAGS`.
 4. Every value carries its `source` and a UTC timestamp. Times are rendered in UTC only.
 5. Provider URLs in engine text are redacted (query strings and key-like path segments), and links pass an allowlist (`safeHref`).
+6. A four.meme launchpad token may carry a display badge `on_curve` or `graduated`, plus optional `curve_progress_pct`. These are fields the API already returned — the SDK does not detect launchpads.
 
 A full example envelope is in `docs/token-envelope.example.json`; recorded responses for every kind are in `fixtures/envelopes/`.
 

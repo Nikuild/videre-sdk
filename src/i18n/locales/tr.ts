@@ -121,6 +121,7 @@ const tr: DeepPartial<Dict> = {
       buy_tax_pct: "Alım vergisi (simüle)",
       sell_tax_pct: "Satış vergisi (simüle)",
       lp_locked_or_burned_pct: "LP kilitli veya yakılmış",
+      curve_progress_pct: "four.meme eğri ilerlemesi",
     },
     sectionsTitle: "Kaynaklar",
     sectionCols: { section: "Bölüm", source: "Kaynak", status: "Durum", fetched: "Alındı (UTC)", note: "Not" },
@@ -1283,6 +1284,9 @@ const tr: DeepPartial<Dict> = {
     warnings: { one: "İncelenecek {n} uyarı: ", other: "İncelenecek {n} uyarı: " },
     whyLowercase: false,
     coreUnknown: "temel güvenlik kaynakları yanıt vermedi ({list}), bu yüzden hiçbir şey dışlanamaz;",
+    fourmemeOnCurve: "🟣 four.meme · eğride %{pct}",
+    fourmemeOnCurveNoPct: "🟣 four.meme · eğride",
+    fourmemeGraduated: "🟣 four.meme · PancakeSwap’e çıktı",
   },
   lang: {
     label: "Dil",

@@ -1,11 +1,11 @@
-// Types for the backend envelope (GET /api/v1/token). See docs/token-envelope.example.json.
+// Types for the backend envelope (GET /api/v1/token and start/job + saved=1). See docs/token-envelope.example.json and docs/api.md.
 export type Severity = "critical" | "high" | "medium" | "info";
 export const SEVERITIES: Severity[] = ["critical", "high", "medium", "info"];
 export type Epistemic = "FACT" | "INFERENCE" | "UNKNOWN";
 
 export interface Section {
   source?: string;
-  status?: string; // "OK" | "FAIL" | "NEEDS_KEY" | ... — anything but OK is UNKNOWN
+  status?: string; // "OK" | "FAIL" | "NEEDS_KEY" | "PARTIAL" | ... — anything but OK is UNKNOWN
   fetched_at?: string | null;
   cached?: boolean;
   data?: unknown;

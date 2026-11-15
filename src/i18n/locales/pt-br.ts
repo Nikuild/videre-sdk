@@ -121,6 +121,7 @@ const pt_br: DeepPartial<Dict> = {
       buy_tax_pct: "Taxa de compra (simulada)",
       sell_tax_pct: "Taxa de venda (simulada)",
       lp_locked_or_burned_pct: "LP bloqueada ou queimada",
+      curve_progress_pct: "progresso da curva four.meme",
     },
     sectionsTitle: "Fontes",
     sectionCols: { section: "Seção", source: "Fonte", status: "Status", fetched: "Obtido (UTC)", note: "Nota" },
@@ -1283,6 +1284,9 @@ const pt_br: DeepPartial<Dict> = {
     warnings: { one: "{n} aviso para analisar: ", many: "{n} avisos para analisar: ", other: "{n} avisos para analisar: " },
     whyLowercase: true,
     coreUnknown: "as fontes principais de segurança não responderam ({list}), então nada pode ser descartado;",
+    fourmemeOnCurve: "🟣 four.meme · na curva {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · na curva",
+    fourmemeGraduated: "🟣 four.meme · saiu para o PancakeSwap",
   },
   lang: {
     label: "Idioma",

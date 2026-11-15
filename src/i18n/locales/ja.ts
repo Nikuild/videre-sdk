@@ -121,6 +121,7 @@ const ja: DeepPartial<Dict> = {
       buy_tax_pct: "購入税（シミュレーション）",
       sell_tax_pct: "売却税（シミュレーション）",
       lp_locked_or_burned_pct: "ロック済みまたはバーン済みの LP",
+      curve_progress_pct: "four.meme カーブの進捗",
     },
     sectionsTitle: "情報源",
     sectionCols: { section: "セクション", source: "情報源", status: "ステータス", fetched: "取得時刻（UTC）", note: "メモ" },
@@ -1283,6 +1284,9 @@ const ja: DeepPartial<Dict> = {
     warnings: { other: "確認すべき警告 {n} 件：" },
     whyLowercase: false,
     coreUnknown: "主要なセキュリティ情報源が応答しなかったため（{list}）、何も除外できません。",
+    fourmemeOnCurve: "🟣 four.meme · カーブ上 {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · カーブ上",
+    fourmemeGraduated: "🟣 four.meme · PancakeSwap に移行",
   },
   lang: {
     label: "言語",

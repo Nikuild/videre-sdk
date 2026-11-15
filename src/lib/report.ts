@@ -78,6 +78,8 @@ export interface ReportView {
   chainDetection: string | null;
   error: { code: string; message: string } | null;
   disclaimer: string | null;
+  /** Display badge only. Populated from the API's fourmeme / identity section, not from any detector. */
+  fourmeme: { status: "on_curve" | "graduated"; progressPct: number | null } | null;
 }
 
 const EPI = new Set(["FACT", "INFERENCE", "UNKNOWN"]);
@@ -158,6 +160,19 @@ function metric(sections: Record<string, Section>, key: string, secKeys: string[
   return { key, value, source: s.source || hit[0], fetchedAt: s.fetched_at || null, label: value === null ? "UNKNOWN" : label };
 }
 
+
+/** Read four.meme display fields from the API response. Does not implement launchpad detection. */
+export function parseFourmeme(sections: Record<string, Section>): ReportView["fourmeme"] {
+  const fromSec = asRecord(sections["fourmeme"]?.data);
+  const fromIdent = asRecord(asRecord(sections["identity"]?.data)?.fourmeme);
+  const d = (fromSec && fromSec.is_fourmeme) ? fromSec : ((fromIdent && fromIdent.is_fourmeme) ? fromIdent : null);
+  if (!d) return null;
+  const onCurve = d.on_curve === true || d.liquidity_added === false;
+  const raw = d.curve_progress_pct;
+  const pct = typeof raw === "number" && Number.isFinite(raw) ? raw : null;
+  return { status: onCurve ? "on_curve" : "graduated", progressPct: pct };
+}
+
 export function buildReport(env: Envelope): ReportView {
   const r = env.result || null;
   const sections: Record<string, Section> = (r && asRecord(r.sections) ? (r.sections as Record<string, Section>) : {}) || {};
@@ -235,8 +250,9 @@ export function buildReport(env: Envelope): ReportView {
     metric(sections, "top10_pct", ["holders"], "top10_pct_ex_lp_burn", { pct: true }),
     metric(sections, "buy_tax_pct", ["honeypot"], "buy_tax_pct", { pct: true }),
     metric(sections, "sell_tax_pct", ["honeypot"], "sell_tax_pct", { pct: true }),
+    metric(sections, "curve_progress_pct", ["fourmeme", "identity"], "curve_progress_pct", { pct: true }),
     metric(sections, "lp_locked_or_burned_pct", ["liquidity"], "lp_locked_or_burned_pct", { pct: true }),
-  ].filter((m): m is Metric => m !== null);
+  ].filter((m): m is Metric => m !== null && !(m.key === "curve_progress_pct" && m.value === null));
 
   let deployer: ReportView["deployer"] = null;
   const dv = sections["dev_trace"];
@@ -283,6 +299,7 @@ export function buildReport(env: Envelope): ReportView {
       incomplete: !!v.incomplete || vk.kind === "watch_incomplete",
       established: !!v.established_token_heuristic,
     },
+    fourmeme: parseFourmeme(sections),
     counts,
     unknown,
     sections: sectionRows,

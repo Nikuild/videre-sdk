@@ -121,6 +121,7 @@ const ru: DeepPartial<Dict> = {
       buy_tax_pct: "Налог на покупку (симуляция)",
       sell_tax_pct: "Налог на продажу (симуляция)",
       lp_locked_or_burned_pct: "LP заблокировано или сожжено",
+      curve_progress_pct: "прогресс кривой four.meme",
     },
     sectionsTitle: "Источники",
     sectionCols: { section: "Раздел", source: "Источник", status: "Статус", fetched: "Получено (UTC)", note: "Примечание" },
@@ -1283,6 +1284,9 @@ const ru: DeepPartial<Dict> = {
     warnings: { one: "{n} предупреждение, которое стоит разобрать: ", few: "{n} предупреждения, которые стоит разобрать: ", many: "{n} предупреждений, которые стоит разобрать: ", other: "{n} предупреждения, которые стоит разобрать: " },
     whyLowercase: true,
     coreUnknown: "ключевые источники безопасности не ответили ({list}), поэтому ничего исключить нельзя;",
+    fourmemeOnCurve: "🟣 four.meme · на кривой {pct}%",
+    fourmemeOnCurveNoPct: "🟣 four.meme · на кривой",
+    fourmemeGraduated: "🟣 four.meme · вышел на PancakeSwap",
   },
   lang: {
     label: "Язык",
